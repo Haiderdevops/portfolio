@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { SocialIcon } from "@/components/shared/social-icon";
 import { profile } from "@/data/profile";
 import { getAdjacentProjects, getProjectBySlug, getProjects } from "@/lib/projects";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, baseOpenGraph, shareTitle } from "@/lib/seo";
 import { isValidUrl } from "@/lib/social";
 
 // Only prebuilt slugs exist; anything else is a static 404 with no runtime render.
@@ -35,14 +35,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: project.overview,
     alternates: { canonical: url },
     openGraph: {
+      ...baseOpenGraph,
       type: "article",
       url,
-      title: project.title,
+      title: shareTitle(project.title),
       description: project.overview,
     },
     twitter: {
       card: "summary_large_image",
-      title: project.title,
+      title: shareTitle(project.title),
       description: project.overview,
     },
   };

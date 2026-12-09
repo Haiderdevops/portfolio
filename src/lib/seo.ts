@@ -6,6 +6,17 @@ export function absoluteUrl(path = "/"): string {
   return new URL(path, site.url).toString();
 }
 
+/** Name shown by link previews (og:site_name). */
+export const SITE_NAME = `${profile.name} · ${profile.title}`;
+
+/** Fields every page's Open Graph block repeats, because Next replaces it per page. */
+export const baseOpenGraph = { siteName: SITE_NAME, locale: site.locale } as const;
+
+/** Title used in link previews, where the <title> template does not apply. */
+export function shareTitle(title: string): string {
+  return `${title} · ${profile.name}`;
+}
+
 /** Serializes JSON-LD safely for inline <script> injection. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

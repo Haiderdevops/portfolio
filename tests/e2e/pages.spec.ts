@@ -88,4 +88,29 @@ test.describe("platform endpoints", () => {
     const types = jsonLd.map((text) => JSON.parse(text)["@type"]);
     expect(types).toEqual(expect.arrayContaining(["Person", "WebSite"]));
   });
+
+  for (const path of ["/", `/projects/${projects[0].slug}`, "/blog"]) {
+    test(`link preview tags and image are served for ${path}`, async ({
+      page,
+      request,
+    }) => {
+      await page.goto(path);
+      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+        "content",
+        /Haider/,
+      );
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+        "content",
+        "summary_large_image",
+      );
+      const image = await page
+        .locator('meta[property="og:image"]')
+        .getAttribute("content");
+      expect(image).toBeTruthy();
+      const { pathname, search } = new URL(image!);
+      const response = await request.get(pathname + search);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe("image/png");
+    });
+  }
 });

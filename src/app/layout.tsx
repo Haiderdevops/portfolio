@@ -10,7 +10,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import { getNavItems } from "@/lib/navigation";
-import { personJsonLd, websiteJsonLd } from "@/lib/seo";
+import { baseOpenGraph, personJsonLd, SITE_NAME, websiteJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -29,7 +29,7 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-const title = `${profile.name} · ${profile.title}`;
+const title = SITE_NAME;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -57,10 +57,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
+    ...baseOpenGraph,
     type: "website",
-    locale: site.locale,
     url: "/",
-    siteName: title,
     title,
     description: profile.description,
   },

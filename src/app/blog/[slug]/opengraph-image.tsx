@@ -1,7 +1,8 @@
+import { profile } from "@/data/profile";
 import { getPostBySlug, getPublishedPosts } from "@/lib/content";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og";
 
-export const alt = "Blog article";
+export const alt = `Article by ${profile.name}, ${profile.title}`;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -15,6 +16,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOgImage({
     eyebrow: post ? `${post.category} · ${post.readingTime} min read` : "Blog",
     title: post?.title ?? "Blog",
-    description: post?.summary,
+    tags: post?.tags.slice(0, 5),
   });
 }

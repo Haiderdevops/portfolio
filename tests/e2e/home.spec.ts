@@ -66,10 +66,25 @@ test.describe("homepage", () => {
     await expect(page.locator("form")).toHaveCount(0);
   });
 
-  test("optional social links are hidden when not configured", async ({ page }) => {
+  test("optional social links appear only when configured", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
-    await expect(page.locator('a[href*="linkedin.com"]')).toHaveCount(0);
+    const configured = {
+      "github.com": process.env.NEXT_PUBLIC_GITHUB_URL,
+      "linkedin.com": process.env.NEXT_PUBLIC_LINKEDIN_URL,
+    };
+    for (const [host, url] of Object.entries(configured)) {
+      const links = page.locator(`a[href*="${host}"]`);
+      if (!url) {
+        await expect(links).toHaveCount(0);
+        continue;
+      }
+      expect(await links.count()).toBeGreaterThan(0);
+      for (const href of await links.evaluateAll((els) =>
+        els.map((el) => el.getAttribute("href")),
+      )) {
+        expect(href).toBe(url);
+      }
+    }
   });
 
   test("experience details expand on demand", async ({ page }) => {

@@ -9,7 +9,7 @@ import { OnThisPage } from "@/components/projects/on-this-page";
 import { JsonLd } from "@/components/shared/json-ld";
 import { profile } from "@/data/profile";
 import { getPostBySlug, getPublishedPosts } from "@/lib/content";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, baseOpenGraph, shareTitle } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
 
@@ -32,9 +32,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: post.summary,
     alternates: { canonical: url },
     openGraph: {
+      ...baseOpenGraph,
       type: "article",
       url,
-      title: post.title,
+      title: shareTitle(post.title),
       description: post.summary,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: shareTitle(post.title),
       description: post.summary,
     },
   };

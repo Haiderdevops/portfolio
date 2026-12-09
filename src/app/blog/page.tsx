@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { getPublishedPosts } from "@/lib/content";
+import { baseOpenGraph, shareTitle } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 const DESCRIPTION =
@@ -16,7 +17,17 @@ export function generateMetadata(): Metadata {
     title: "Blog",
     description: DESCRIPTION,
     alternates: { canonical: "/blog" },
-    openGraph: { title: "Blog", description: DESCRIPTION, url: "/blog" },
+    openGraph: {
+      ...baseOpenGraph,
+      title: shareTitle("Blog"),
+      description: DESCRIPTION,
+      url: "/blog",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: shareTitle("Blog"),
+      description: DESCRIPTION,
+    },
     // An empty listing has no value to search engines.
     robots: hasPosts ? undefined : { index: false, follow: true },
   };

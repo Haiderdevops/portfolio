@@ -1,4 +1,12 @@
+import { existsSync } from "node:fs";
+
 import { defineConfig, devices } from "@playwright/test";
+
+// Mirror the env files `next build` reads, so tests know which optional links
+// were configured. Earlier files win: loadEnvFile never overrides a set value.
+for (const file of [".env.production.local", ".env.local", ".env.production", ".env"]) {
+  if (existsSync(file)) process.loadEnvFile(file);
+}
 
 const PORT = Number(process.env.E2E_PORT ?? 3200);
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;

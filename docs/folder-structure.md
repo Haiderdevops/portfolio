@@ -18,6 +18,7 @@ Tracked files and directories only. Excluded: `node_modules/`, `.next/`,
 ├── .prettierignore
 ├── .prettierrc.json              Prettier + Tailwind class sorting (cn, cva)
 ├── AGENTS.md                     Canonical guidance for contributors and coding agents
+├── assets/fonts/                 Geist TTFs (+ OFL licence) for Open Graph image generation
 ├── CLAUDE.md                     Claude Code notes; defers to AGENTS.md
 ├── Dockerfile                    Multi-stage production image (deps, build, runtime)
 ├── LICENSE                       MIT; retains the original template copyright notice

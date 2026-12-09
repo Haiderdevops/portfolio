@@ -31,18 +31,18 @@ content/blog/*.mdx  ->  content-collections (zod schema, MDX compile)  ->  .cont
 
 ## Rendering model
 
-| Route                      | Rendering                         | Notes                                                             |
-| -------------------------- | --------------------------------- | ----------------------------------------------------------------- |
-| `/`                        | Static                            | Nine sections composed in `src/app/page.tsx`                      |
-| `/projects/[slug]`         | Static, `dynamicParams = false`   | Params from `getProjects()`; six case studies                     |
-| `/blog`                    | Static                            | Empty state and `noindex` while there are no published posts      |
-| `/blog/[slug]`             | Static, `dynamicParams = false`   | Params from published posts                                       |
-| `/api/health`              | Dynamic (`force-dynamic`)         | `{ status: "ok", uptime }`, `Cache-Control: no-store`             |
-| `/sitemap.xml`             | Generated (`sitemap.ts`)          | Home and case studies; blog entries only when posts exist         |
-| `/robots.txt`              | Generated (`robots.ts`)           | Allows `/`, disallows `/api/`, references the sitemap             |
-| `/manifest.webmanifest`    | Generated (`manifest.ts`)         | `display: browser`                                                |
-| `/icon.svg`, `/apple-icon` | Static file / generated PNG       | Favicon and Apple touch icon                                      |
-| Open Graph images          | Generated (`opengraph-image.tsx`) | Site, per case study, per blog post; shared renderer `lib/og.tsx` |
+| Route                      | Rendering                         | Notes                                                                                                                    |
+| -------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/`                        | Static                            | Nine sections composed in `src/app/page.tsx`                                                                             |
+| `/projects/[slug]`         | Static, `dynamicParams = false`   | Params from `getProjects()`; six case studies                                                                            |
+| `/blog`                    | Static                            | Empty state and `noindex` while there are no published posts                                                             |
+| `/blog/[slug]`             | Static, `dynamicParams = false`   | Params from published posts                                                                                              |
+| `/api/health`              | Dynamic (`force-dynamic`)         | `{ status: "ok", uptime }`, `Cache-Control: no-store`                                                                    |
+| `/sitemap.xml`             | Generated (`sitemap.ts`)          | Home and case studies; blog entries only when posts exist                                                                |
+| `/robots.txt`              | Generated (`robots.ts`)           | Allows `/`, disallows `/api/`, references the sitemap                                                                    |
+| `/manifest.webmanifest`    | Generated (`manifest.ts`)         | `display: browser`                                                                                                       |
+| `/icon.svg`, `/apple-icon` | Static file / generated PNG       | Favicon and Apple touch icon                                                                                             |
+| Open Graph images          | Generated (`opengraph-image.tsx`) | Site, blog index, per case study, per blog post; shared renderer `lib/og.tsx` with Geist fonts from `assets/fonts` (OFL) |
 
 Home sections, in order: hero, impact, about, work, experience, technology,
 philosophy, credentials, contact. Each uses the `Section` shell
@@ -150,8 +150,11 @@ fall back to a generic glyph.
   case studies and blog.
 - JSON-LD: `Person` and `WebSite` globally, `TechArticle` on case studies,
   `BlogPosting` on posts. Serialization escapes `<`.
-- Open Graph images are prerendered at build time with the default bundled font, so no
-  network access or font files are needed at runtime.
+- Open Graph images are prerendered at build time using Geist TTFs committed in
+  `assets/fonts` (SIL Open Font License, `assets/fonts/OFL.txt`), so no network access
+  is needed. Cards use large type, the site host and short tags or figures so they stay
+  legible when platforms shrink them. Every page's `openGraph` spreads `baseOpenGraph`
+  from `lib/seo.ts`, because Next replaces (not merges) that block per page.
 - `NEXT_PUBLIC_SITE_URL` drives `metadataBase`, sitemap and robots absolute URLs.
 
 ## Security
